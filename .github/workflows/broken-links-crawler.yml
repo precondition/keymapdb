@@ -22,8 +22,13 @@ jobs:
         exclude_url_prefix: "/assets,https://mechdb.net"
         # reddit.com and github.com/user-attachments block scripted clients
         # outright (403), regardless of retries or user agent, so they're
-        # permanent false positives for this crawler.
-        exclude_url_contained: "reddit.com,github.com/user-attachments"
+        # permanent false positives for this crawler. The same goes for
+        # pcoves.gitlab.io (Cloudflare bot challenge), seesaa.net (refuses
+        # scripted clients), and codeberg.org/eldritch-empress and two
+        # wordpress.com posts (refuse GitHub's runners but load fine
+        # elsewhere). The posts are listed one by one so that other
+        # wordpress.com links are still checked.
+        exclude_url_contained: "reddit.com,github.com/user-attachments,pcoves.gitlab.io,seesaa.net,codeberg.org/eldritch-empress,hkubota.wordpress.com/2025/02/23/split-keyboard-layout-updates,xsznix.wordpress.com/2016/05/16/introducing-the-rsthd-layout"
         # Avoid tripping GitHub's rate limiting (429) by not hammering the
         # same host with many parallel requests.
         connect_limit_per_host: 2

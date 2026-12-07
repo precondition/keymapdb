@@ -20,5 +20,5 @@ OS: [Windows, MacOS, Linux, Android]
 stagger: columnar                                                                                                               # row or columnar or ortholinear
 summary: "My 36-key QWERTY split keymap with tap-only layer switching, no home-row holds, and combos for essential keys. "      # Short summary of max. 60 words
 title: 36-QWERTY-Tap-Switch-Keymap
-writeup: "https://blog.shamallakshan.com/2025/09/05/writeups/keymap/36-qwerty-tap-switch-keymap/"                               # not mandatory
+writeup: "https://blog.shamallakshan.com/2025/09/06/writeups/keymap/36-QWERTY-Tap-Switch-Keymap/"                               # not mandatory
 ---
