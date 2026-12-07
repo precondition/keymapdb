@@ -3893,6 +3893,34 @@
     },
     {
 
+        "url": "/keymaps/grobakh/",
+        "fileSlug": "grobakh",
+        "title": "W-Corne keymap",
+        "keymapUrl": "https://github.com/grobakh/corne-layout",
+        "author": "grobakh",
+        "keymapImage": "https://raw.githubusercontent.com/grobakh/corne-layout/main/assets/overview.svg",
+        "keyCount": 42,
+        "firmwares": ["QMK"],
+        "keyboard": "Corne",
+        "baseLayouts": ["Iris","QWERTY"],
+        "stagger": "columnar",
+        "isSplit": true,
+        "languages": ["English","Russian","Greek"],
+        "summary": "A four-layer Vial keymap for the 46-key W-Corne, built around Iris, an English alpha layout (https://grobakh.github.io/iris/). No home-row mods: plain modifiers on the outer columns and thumbs. Backspace and Delete hold symbols, digits and navigation; Enter holds media, mouse and system. A QWERTY layer covers Russian and games.",
+        "OS": ["MacOS"],
+        "keybindings": ["Gaming"],
+        "writeup": "https://grobakh.github.io/corne-layout/",
+        "hasRotaryEncoder": false,
+        "hasLetterOnThumb": false,
+        "layerCount": 4,
+        "hasHomeRowMods": false,
+        "isTapDanceEnabled": false,
+        "isComboEnabled": true,
+        "isAutoShiftEnabled": false
+        
+    },
+    {
+
         "url": "/keymaps/waffle87/",
         "fileSlug": "waffle87",
         "title": "waffle's keymap",
