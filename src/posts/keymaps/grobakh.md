@@ -9,7 +9,7 @@ isAutoShiftEnabled: false
 isComboEnabled: true
 isSplit: true
 isTapDanceEnabled: false
-keybindings: []
+keybindings: [Gaming]
 keyboard: Corne
 keyCount: 42
 keymapImage: https://raw.githubusercontent.com/grobakh/corne-layout/main/assets/overview.svg
