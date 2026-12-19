@@ -9,7 +9,7 @@ isAutoShiftEnabled: false
 isComboEnabled: true
 isSplit: true
 isTapDanceEnabled: false
-keybindings: ["Vim", "Gaming"]
+keybindings: ["Vim", "Gaming", "TWM"]
 keyboard: Corne
 keyCount: 42
 keymapImage: https://raw.githubusercontent.com/phaberest/crkbd/main/keyboards/holykeebs/corne/keymaps/phaberest/keymap.svg
