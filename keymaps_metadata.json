@@ -1597,6 +1597,34 @@
     },
     {
 
+        "url": "/keymaps/smcateer/",
+        "fileSlug": "smcateer",
+        "title": "Halcyon Kyria + ProtoArc EM06",
+        "keymapUrl": "https://github.com/smcateer/zmk-halcyon-config",
+        "author": "smcateer",
+        "keymapImage": "https://raw.githubusercontent.com/smcateer/zmk-halcyon-config/main/diagrams/halcyon_kyria.svg",
+        "keyCount": 48,
+        "firmwares": ["ZMK"],
+        "keyboard": "Kyria",
+        "baseLayouts": ["Aptmak"],
+        "stagger": "columnar",
+        "isSplit": true,
+        "languages": ["English"],
+        "summary": "Aptmak with home row mods and one-shot layers on a wireless Halcyon Kyria. A ProtoArc EM06 trackball pairs with the ZMK dongle, so its buttons share the keyboard's layers and combos; one mirrors the number layer onto the left hand. Holding a key next to an encoder changes what the encoder does.",
+        "OS": ["Windows"],
+        "keybindings": ["Vim"],
+        "writeup": "https://github.com/smcateer/zmk-halcyon-config/blob/main/README.md",
+        "hasRotaryEncoder": true,
+        "hasLetterOnThumb": true,
+        "layerCount": 6,
+        "hasHomeRowMods": true,
+        "isTapDanceEnabled": false,
+        "isComboEnabled": true,
+        "isAutoShiftEnabled": false
+        
+    },
+    {
+
         "url": "/keymaps/peterjc-hands_down_promethium/",
         "fileSlug": "peterjc-hands_down_promethium",
         "title": "Hands Down Promethium (Pico mod) on Japanese Apple Keyboard",
