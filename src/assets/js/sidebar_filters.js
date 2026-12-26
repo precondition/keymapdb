@@ -50,13 +50,88 @@ function updateUrlSearchParams(element) {
     syncPaginationButtons();
 }
 
+function getCurrentPageNumber() {
+    return Number((location.pathname.match(/page\/([0-9]+)/) || ["page/1", "1"])[1]);
+}
+
+function getPageHref(pageNo) {
+    if (pageNo <= 1) {
+        return "{{ '/' | url }}";
+    } else {
+        return "{{ '/' | url }}" + "page/" + pageNo + "/";
+    }
+}
+
 function flipPages(relativeOffset) {
-    const pageNo = Number((location.pathname.match(/page\/([0-9]+)/) || ["page/1", "1"])[1]);
-    const newPageNo = pageNo + relativeOffset;
+    const newPageNo = getCurrentPageNumber() + relativeOffset;
     if (newPageNo <= 1) {
         return "{{ '/' | url }}";
     } else {
         return "{{ '/' | url }}" + "page/" + newPageNo;
+    }
+}
+
+function getPaginationItems(currentPage, totalPages) {
+    const allPagesThreshold = 9;
+    const pagesEachSide = 2;
+    const edgeWindowSize = pagesEachSide * 2 + 1;
+    const range = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
+
+    if (totalPages <= 1) {
+        return [];
+    }
+    if (totalPages <= allPagesThreshold) {
+        return range(1, totalPages);
+    }
+
+    const current = Math.min(Math.max(currentPage, 1), totalPages);
+    if (current <= pagesEachSide + 1) {
+        return [...range(1, edgeWindowSize), null, totalPages];
+    }
+    if (current >= totalPages - pagesEachSide) {
+        return [1, null, ...range(totalPages - edgeWindowSize + 1, totalPages)];
+    }
+    return [1, null, ...range(current - pagesEachSide, current + pagesEachSide), null, totalPages];
+}
+
+function syncPageNumberLinks(search, total, postsPerPage) {
+    const nav = $("page-number-nav");
+    if (!nav) {
+        return;
+    }
+    const totalPages = Math.ceil(total / postsPerPage);
+    if (totalPages <= 1) {
+        nav.hidden = true;
+        nav.innerHTML = "";
+        return;
+    }
+    nav.hidden = false;
+    nav.innerHTML = "";
+    const currentPage = getCurrentPageNumber();
+    for (const pageNumber of getPaginationItems(currentPage, totalPages)) {
+        if (pageNumber === null) {
+            const ellipsis = document.createElement("span");
+            ellipsis.className = "page-ellipsis";
+            ellipsis.setAttribute("aria-hidden", "true");
+            ellipsis.textContent = "…";
+            nav.appendChild(ellipsis);
+            continue;
+        }
+        if (pageNumber === currentPage) {
+            const current = document.createElement("span");
+            current.className = "button page-number-button";
+            current.setAttribute("aria-current", "page");
+            current.textContent = String(pageNumber);
+            nav.appendChild(current);
+            continue;
+        }
+        const link = document.createElement("a");
+        link.className = "button page-number-button";
+        link.href = getPageHref(pageNumber);
+        link.search = search.toString();
+        link.setAttribute("aria-label", `Page ${pageNumber}`);
+        link.textContent = String(pageNumber);
+        nav.appendChild(link);
     }
 }
 
@@ -74,13 +149,16 @@ function syncPaginationButtons() {
     const showingNResults = $("showing-n-results");
     const previousButton = $("previous-button");
     const nextButton = $("next-button");
+    const postsPerPage = {{ site.paginate }};
+    const urlSearchParams = new URLSearchParams(location.search);
     if (showingNResults.innerText === "No results found.") {
         hidePaginationButton(previousButton);
         hidePaginationButton(nextButton);
+        syncPageNumberLinks(urlSearchParams, 0, postsPerPage);
         return;
     }
-    const urlSearchParams = new URLSearchParams(location.search);
     [matchedString, start, end, total] = showingNResults.innerText.match(/Showing ([0-9]+) to ([0-9]+) of ([0-9]+) results found/);
+    syncPageNumberLinks(urlSearchParams, Number(total), postsPerPage);
     if (Number(end) < Number(total)) {
         showPaginationButton(nextButton, +1, urlSearchParams);
     } else {
@@ -91,9 +169,8 @@ function syncPaginationButtons() {
         showPaginationButton(previousButton, -1, urlSearchParams);
     } else if (Number(start) == 0) {
         // start == 0 is a special case that occurs when the user is on a page that's beyond the total amount of pages for this search.
-        const postsPerPage = {{ site.paginate }};
         const amountOfPages = Math.ceil(total/postsPerPage);
-        const pageNo = Number((location.pathname.match(/page\/([0-9]+)/) || ["page/1", "1"])[1]);
+        const pageNo = getCurrentPageNumber();
         // Compute the difference between current page number and the number
         // of the last valid page so that clicking the "Previous" button
         // leads to the user to the last valid page.

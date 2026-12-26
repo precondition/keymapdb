@@ -141,3 +141,16 @@ svg {
 .button[disabled] {
     @apply bg-white font-semibold py-2 px-4 border rounded shadow-md text-gray-800 cursor-not-allowed text-opacity-75;
 }
+
+.button[aria-current="page"] {
+    @apply bg-gray-800 font-semibold py-2 px-4 border rounded shadow-md text-white cursor-default hover:bg-gray-800;
+}
+
+.page-number-button {
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+.page-ellipsis {
+    @apply px-1 text-gray-600;
+}

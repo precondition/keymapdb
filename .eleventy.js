@@ -23,6 +23,7 @@ module.exports = (config) => {
 
   config.addFilter('readableDate', require('./lib/filters/readableDate'));
   config.addFilter('minifyJs', require('./lib/filters/minifyJs'));
+  config.addNunjucksFilter('paginationItems', require('./lib/filters/paginationItems'));
 
   config.addTransform('minifyHtml', require('./lib/transforms/minifyHtml'));
 

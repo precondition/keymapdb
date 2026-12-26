@@ -2,6 +2,8 @@
 tailwind classes is important in order to restore the paginator buttons
 when increasing the size of the viewport after having clicked the 
 "Filters" button in the header (which calls the `toggleFullScreenSidebar` function) #}
+{% set currentPage = paged.number %}
+{% set totalPages = pagination.pages | length %}
 <div id="paginator-container" class="mt-9 flow-root md:flow-root">
 <a
  id="previous-button"
@@ -18,4 +20,23 @@ when increasing the size of the viewport after having clicked the
      hidden
  {% endif %}
      class="float-right button">Next</a>
+
+{% if totalPages > 1 %}
+<nav id="page-number-nav" class="clear-both mt-4 flex flex-wrap justify-center items-center gap-2" aria-label="Pagination">
+{% for pageNumber in currentPage | paginationItems(totalPages) %}
+    {% if pageNumber is null %}
+    <span class="page-ellipsis" aria-hidden="true">…</span>
+    {% elif pageNumber == currentPage %}
+    <span class="button page-number-button" aria-current="page">{{ pageNumber }}</span>
+    {% else %}
+    {% if pageNumber == 1 %}
+        {% set pageHref = '/' %}
+    {% else %}
+        {% set pageHref = '/page/' ~ pageNumber ~ '/' %}
+    {% endif %}
+    <a class="button page-number-button" href="{{ pageHref | url }}" aria-label="Page {{ pageNumber }}">{{ pageNumber }}</a>
+    {% endif %}
+{% endfor %}
+</nav>
+{% endif %}
 </div>
